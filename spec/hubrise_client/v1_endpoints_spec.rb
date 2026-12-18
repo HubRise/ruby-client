@@ -63,6 +63,15 @@ describe HubriseClient::V1 do
     accept_delivery_quote: {
       [{}, ["locationIdX", "orderIdX", "quoteIdX"]] => [:post, "/locations/locationIdX/orders/orderIdX/delivery_quotes/quoteIdX/accept"],
     },
+    get_basket_delivery_quotes: {
+      [{}, ["locationIdX", "basketIdX"]] => [:get, "/locations/locationIdX/baskets/basketIdX/delivery_quotes"],
+    },
+    get_basket_delivery_quote: {
+      [{}, ["locationIdX", "basketIdX", "quoteIdX"]] => [:get, "/locations/locationIdX/baskets/basketIdX/delivery_quotes/quoteIdX"],
+    },
+    create_basket_delivery_quote: {
+      [{}, ["locationIdX", "basketIdX", { carrier: "UPS" }]] => [:post, "/locations/locationIdX/baskets/basketIdX/delivery_quotes", { body: { carrier: "UPS" }.to_json, headers: { "Content-Type" => "application/json" } }],
+    },
     # --------------------
     get_callback: {
       [{}, []] => [:get, "/callback"],

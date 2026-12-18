@@ -102,6 +102,18 @@ module HubriseClient
       call_api("/locations/#{location_id}/orders/#{order_id}/delivery_quotes/#{quote_id}/accept", :post)
     end
 
+    def get_basket_delivery_quotes(location_id, basket_id)
+      call_api("/locations/#{location_id}/baskets/#{basket_id}/delivery_quotes")
+    end
+
+    def get_basket_delivery_quote(location_id, basket_id, quote_id)
+      call_api("/locations/#{location_id}/baskets/#{basket_id}/delivery_quotes/#{quote_id}")
+    end
+
+    def create_basket_delivery_quote(location_id, basket_id, params)
+      call_api("/locations/#{location_id}/baskets/#{basket_id}/delivery_quotes", :post, data: params)
+    end
+
     # --------------------
     # Callback, events
     # --------------------

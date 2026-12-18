@@ -151,6 +151,30 @@ client = HubriseClient::V1.new(CLIENT_ID, CLIENT_SECRET, client_attrs)
   # [POST] /locations/locationIdX/orders/orderIdX/delivery_quotes/quoteIdX/accept with { headers: { "X-Access-Token": "accessTokenX" }}
   ``` 
 
+### GET_BASKET_DELIVERY_QUOTES
+
+- Initialized with `client_attrs = { access_token: "accessTokenX" }`
+  ```ruby
+  client.get_basket_delivery_quotes("locationIdX", "basketIdX")
+  # [GET] /locations/locationIdX/baskets/basketIdX/delivery_quotes with { headers: { "X-Access-Token": "accessTokenX" }}
+  ```
+
+### GET_BASKET_DELIVERY_QUOTE
+
+- Initialized with `client_attrs = { access_token: "accessTokenX" }`
+  ```ruby
+  client.get_basket_delivery_quote("locationIdX", "basketIdX", "quoteIdX")
+  # [GET] /locations/locationIdX/baskets/basketIdX/delivery_quotes/quoteIdX with { headers: { "X-Access-Token": "accessTokenX" }}
+  ```
+
+### CREATE_BASKET_DELIVERY_QUOTE
+
+- Initialized with `client_attrs = { access_token: "accessTokenX" }`
+  ```ruby
+  client.create_basket_delivery_quote("locationIdX", "basketIdX", { carrier: "UPS" })
+  # [POST] /locations/locationIdX/baskets/basketIdX/delivery_quotes with { headers: { "Content-Type": "application/json" }, body: "{\"carrier\":\"UPS\" }" }
+  ```
+
 ### GET_CALLBACK
 
 - Initialized with `client_attrs = { access_token: "accessTokenX" }`
